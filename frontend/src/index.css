@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-gradient {
+  to {
+    --a: 360deg;
+  }
+}
+
+/* Animated Gradient Border Class */
+.animated-border {
+  position: relative;
+  border: 2px solid transparent; /* Reserve space for the border */
+  background-clip: padding-box;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px; /* Extend into the border area */
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--a), #00fffb, #0404fc, #fd0af5);
+  animation: spin-gradient 3s linear infinite;
+}
