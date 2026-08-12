@@ -5,6 +5,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import NoteCard from '../components/NoteCard.jsx';
 import NotesNotFound from '../components/NotesNotFound.jsx';
+import api from '../lib/axios.js';
 
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
@@ -14,7 +15,7 @@ const HomePage = () => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const res = await axios.get("http://localhost:5001/api/notes")
+        const res = await api.get("/notes")
         
         
         setNotes(res.data);

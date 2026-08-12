@@ -3,6 +3,7 @@ import { LoaderIcon, Trash2Icon } from 'lucide-react';
 import React, { useEffect, useState } from 'react'
 import toast from "react-hot-toast"
 import { Link, useParams } from 'react-router';
+import api from '../lib/axios';
 
 const NoteViewPage = () => {
 
@@ -17,7 +18,7 @@ const NoteViewPage = () => {
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await axios.get(`http://localhost:5001/api/notes/${id}`);
+        const res = await api.get(`/notes/${id}`);
         
         setNote(res.data);
 
